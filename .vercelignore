@@ -1,0 +1,3 @@
+# The deployed app is static. Keep legacy PHP source out of the deployment.
+*.php
+includes/
