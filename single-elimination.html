@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Single Elimination | Dink Matchmaker</title>
+    <link rel="icon" type="image/png" href="assets/finalball.png">
+    <link href="styles.css" rel="stylesheet" type="text/css">
+</head>
+<body>
+    <main class="app-shell elimination-shell">
+        <aside class="sidebar" aria-label="Tournament navigation">
+            <div class="brand">
+                <img class="brand-mark" src="assets/finalball.png" alt="" aria-hidden="true">
+                <span>Dink Matchmaker</span>
+            </div>
+            <div class="sidebar-heading"><span>TOURNAMENTS</span><span class="tab-count" id="tabCount">1</span></div>
+            <nav class="tab-list" id="tabList" aria-label="Tournament list"></nav>
+            <button class="add-tab-button" id="addTabButton" type="button"><span aria-hidden="true">+</span> Add new tab</button>
+            <div class="sidebar-mode-divider"></div>
+            <a class="sidebar-mode-link" href="index.html">Round Robin Mode</a>
+            <a class="sidebar-mode-link active" href="single-elimination.html" aria-current="page">Single Elimination Mode</a>
+            <p class="sidebar-note">Each tab stores its own bracket and match results.</p>
+        </aside>
+
+        <section class="workspace">
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow">TOURNAMENT WORKSPACE</p>
+                    <div class="title-row" id="titleRow"></div>
+                </div>
+                <div class="status-pill"><span></span> Bracket ready</div>
+            </header>
+
+            <div class="content-grid elimination-grid">
+                <section class="panel entrants-panel">
+                    <div class="panel-header"><div><p class="eyebrow">PARTICIPANTS</p><h2>Players &amp; teams</h2></div><span class="player-count" id="entrantCount">0 players</span></div>
+                    <p class="panel-description">Enter one competitor per line. The list order is used as the bracket seeding order.</p>
+                    <form id="bracketForm">
+                        <label class="sr-only" for="entrantInput">Player or team names</label>
+                        <textarea id="entrantInput" maxlength="3000" placeholder="Alex&#10;Jordan&#10;Taylor"></textarea>
+                        <button class="primary-button generate-button" type="submit">Create bracket</button>
+                    </form>
+                    <button class="secondary-button" id="resetButton" type="button">Reset / New Tournament</button>
+                </section>
+
+                <section class="panel bracket-panel">
+                    <div class="panel-header"><div><p class="eyebrow">BRACKET</p><h2 id="bracketHeading">Tournament bracket</h2></div><span class="round-count" id="bracketMeta"></span></div>
+                    <div class="champion-banner" id="championBanner" hidden></div>
+                    <div class="schedule-content" id="bracketContent"></div>
+                </section>
+            </div>
+        </section>
+    </main>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="single-elimination.js"></script>
+</body>
+</html>
