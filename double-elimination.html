@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Double Elimination | Dink Matchmaker</title>
+    <link rel="icon" type="image/png" href="assets/finalball.png">
+    <link href="styles.css" rel="stylesheet" type="text/css">
+</head>
+<body>
+    <main class="app-shell elimination-shell">
+        <aside class="sidebar" aria-label="Tournament navigation">
+            <div class="brand"><img class="brand-mark" src="assets/finalball.png" alt="" aria-hidden="true"><span>Dink Matchmaker</span></div>
+            <div class="sidebar-heading"><span>TOURNAMENT MODE</span></div>
+            <a class="sidebar-mode-link" href="index.html">Round Robin Mode</a>
+            <a class="sidebar-mode-link" href="single-elimination.html">Single Elimination Mode</a>
+            <a class="sidebar-mode-link active" href="double-elimination.html" aria-current="page">Double Elimination Mode</a>
+            <p class="sidebar-note">A competitor is eliminated after their second loss.</p>
+        </aside>
+        <section class="workspace">
+            <header class="topbar"><div><p class="eyebrow">TOURNAMENT WORKSPACE</p><div class="title-row"><h1>Double Elimination</h1></div></div><div class="status-pill"><span></span> Bracket ready</div></header>
+            <div class="content-grid elimination-grid">
+                <section class="panel entrants-panel">
+                    <div class="panel-header"><div><p class="eyebrow">PARTICIPANTS</p><h2>Players &amp; teams</h2></div><span class="player-count" id="entrantCount">0 players</span></div>
+                    <p class="panel-description">Enter one competitor per line. The list order sets the seeds; any first-round byes are automatically assigned to the highest seeds.</p>
+                    <form id="bracketForm"><label class="sr-only" for="entrantInput">Player or team names</label><textarea id="entrantInput" maxlength="3000" placeholder="Alex&#10;Jordan&#10;Taylor"></textarea><button class="primary-button generate-button" type="submit">Create double-elimination bracket</button></form>
+                    <button class="secondary-button" id="resetButton" type="button">Reset Tournament</button>
+                    <div class="eliminated-list" id="eliminatedList" aria-live="polite"></div>
+                </section>
+                <section class="panel double-bracket-panel">
+                    <div class="panel-header"><div><p class="eyebrow">DOUBLE ELIMINATION BRACKET</p><h2 id="bracketHeading">Tournament bracket</h2></div><span class="round-count" id="bracketMeta"></span></div>
+                    <div class="champion-banner" id="championBanner" hidden></div>
+                    <div class="schedule-content" id="bracketContent"></div>
+                </section>
+            </div>
+        </section>
+    </main>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="double-elimination.js"></script>
+</body>
+</html>
